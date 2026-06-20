@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Austine Awiah — Computer Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0E14;
+    --bg-raised: #11161F;
+    --surface: #1C2128;
+    --border: #2B323D;
+    --border-bright: #3D4451;
+    --text: #E8E6E1;
+    --text-dim: #9098A6;
+    --text-faint: #5A6270;
+    --accent: #FF6B35;
+    --accent-dim: #B8501F;
+    --teal: #7DD3C0;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity: 0.07;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10, 14, 20, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1080px; margin: 0 auto; padding: 18px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .nav-logo {
+    font-family: var(--mono); font-weight: 700; font-size: 15px; color: var(--text);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .nav-links { display: flex; gap: 28px; font-family: var(--mono); font-size: 13px; color: var(--text-dim); }
+  .nav-links a { transition: color 0.2s; white-space: nowrap; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links span.path-sep { color: var(--text-faint); }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: 100px; padding-bottom: 60px;
+  }
+  .terminal {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--text-dim);
+    margin-bottom: 36px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-raised);
+    overflow: hidden;
+    max-width: 640px;
+  }
+  .terminal-bar {
+    display: flex; align-items: center; gap: 6px;
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+    background: #0D1117;
+  }
+  .terminal-bar .dot2 { width: 10px; height: 10px; border-radius: 50%; }
+  .terminal-bar .red { background: #FF5F56; }
+  .terminal-bar .yellow { background: #FFBD2E; }
+  .terminal-bar .green { background: #27C93F; }
+  .terminal-bar .label { margin-left: 8px; color: var(--text-faint); font-size: 12px; }
+  .terminal-body { padding: 16px 18px; min-height: 110px; }
+  .terminal-line { white-space: pre-wrap; }
+  .terminal-prompt { color: var(--teal); }
+  .terminal-cursor {
+    display: inline-block; width: 8px; height: 16px; background: var(--accent);
+    vertical-align: middle; margin-left: 2px;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+
+  .hero h1 {
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: clamp(40px, 7vw, 76px);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero .role {
+    font-family: var(--mono);
+    font-size: clamp(15px, 2vw, 19px);
+    color: var(--teal);
+    margin-bottom: 22px;
+    font-weight: 500;
+  }
+  .hero p.lede {
+    max-width: 620px;
+    font-size: 17px;
+    color: var(--text-dim);
+    margin-bottom: 34px;
+  }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 13px 22px;
+    border-radius: 6px;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.18s ease;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: #0A0E14; }
+  .btn-primary:hover { background: #FF8259; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,107,53,0.25); }
+  .btn-secondary { background: transparent; color: var(--text); border-color: var(--border-bright); }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* ===== SECTION HEADER ===== */
+  section { padding: 100px 0; border-top: 1px solid var(--border); }
+  .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 48px; flex-wrap: wrap; }
+  .section-path {
+    font-family: var(--mono); font-size: 13px; color: var(--text-faint);
+    letter-spacing: 0.02em;
+  }
+  .section-path .seg-accent { color: var(--accent); }
+  .section-title {
+    font-family: var(--mono); font-weight: 700;
+    font-size: clamp(26px, 4vw, 34px);
+    color: var(--text);
+  }
+  .section-rule { flex: 1; height: 1px; background: var(--border); min-width: 40px; }
+
+  /* ===== ABOUT ===== */
+  .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: start; }
+  @media (max-width: 800px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-text p { color: var(--text-dim); font-size: 16px; margin-bottom: 18px; max-width: 560px; }
+  .about-text strong { color: var(--text); font-weight: 600; }
+  .about-text a.inline-link { color: var(--teal); border-bottom: 1px solid rgba(125,211,192,0.3); transition: border-color 0.2s; }
+  .about-text a.inline-link:hover { border-color: var(--teal); }
+
+  .fact-card {
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px 24px;
+  }
+  .fact-card + .fact-card { margin-top: 14px; }
+  .fact-label { font-family: var(--mono); font-size: 11px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .fact-value { font-size: 14.5px; color: var(--text); line-height: 1.5; }
+  .fact-value .fv-accent { color: var(--accent); font-family: var(--mono); font-weight: 600; }
+
+  /* ===== EXPERIENCE TIMELINE ===== */
+  .timeline { border-left: 1px solid var(--border); margin-left: 6px; padding-left: 32px; display: flex; flex-direction: column; gap: 36px; }
+  .tl-item { position: relative; }
+  .tl-item::before {
+    content: ''; position: absolute; left: -38px; top: 4px;
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .tl-date { font-family: var(--mono); font-size: 12px; color: var(--teal); margin-bottom: 6px; }
+  .tl-role { font-family: var(--mono); font-weight: 700; font-size: 17px; color: var(--text); margin-bottom: 2px; }
+  .tl-org { font-size: 14px; color: var(--text-dim); margin-bottom: 10px; font-style: normal; }
+  .tl-org span { color: var(--text-faint); }
+  .tl-points { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .tl-points li { font-size: 14.5px; color: var(--text-dim); padding-left: 18px; position: relative; }
+  .tl-points li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 12px; top: 2px; }
+
+  /* ===== SKILLS — register map ===== */
+  .reg-map {
+    font-family: var(--mono);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--bg-raised);
+  }
+  .reg-row {
+    display: grid; grid-template-columns: 110px 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+  .reg-row:last-child { border-bottom: none; }
+  .reg-addr {
+    padding: 18px 20px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    background: rgba(255,107,53,0.04);
+    border-right: 1px solid var(--border);
+    display: flex; align-items: center;
+  }
+  .reg-content { padding: 18px 22px; }
+  .reg-name { font-size: 13px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 12px; }
+  .reg-tags { display: flex; flex-wrap: wrap; gap: 9px; }
+  .tag {
+    font-size: 13px; padding: 6px 12px; border-radius: 4px;
+    background: var(--surface); border: 1px solid var(--border-bright);
+    color: var(--text);
+    transition: all 0.15s;
+  }
+  .tag:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* ===== PROJECTS ===== */
+  .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  @media (max-width: 800px) { .proj-grid { grid-template-columns: 1fr; } }
+  .proj-card {
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px;
+    display: flex; flex-direction: column;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+  }
+  .proj-card:hover { border-color: var(--border-bright); transform: translateY(-3px); }
+  .proj-area { font-family: var(--mono); font-size: 11.5px; color: var(--teal); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
+  .proj-title { font-family: var(--mono); font-weight: 700; font-size: 18px; color: var(--text); margin-bottom: 12px; line-height: 1.3; }
+  .proj-desc { font-size: 14px; color: var(--text-dim); margin-bottom: 16px; flex-grow: 1; }
+  .proj-outcome {
+    font-size: 13px; color: var(--text);
+    background: rgba(255,107,53,0.06);
+    border-left: 2px solid var(--accent);
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border-radius: 0 4px 4px 0;
+  }
+  .proj-outcome .oc-label { color: var(--accent); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 4px; }
+  .proj-stack { display: flex; flex-wrap: wrap; gap: 7px; }
+  .proj-stack span {
+    font-family: var(--mono); font-size: 11.5px; color: var(--text-faint);
+    padding: 4px 9px; border: 1px solid var(--border); border-radius: 4px;
+  }
+
+  /* ===== CONTACT ===== */
+  .contact-box {
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 56px 48px;
+    text-align: center;
+  }
+  .contact-box .ct-eyebrow { font-family: var(--mono); color: var(--teal); font-size: 13px; margin-bottom: 14px; }
+  .contact-box h2 {
+    font-family: var(--mono); font-weight: 800;
+    font-size: clamp(26px, 4vw, 38px);
+    margin-bottom: 16px;
+  }
+  .contact-box p { color: var(--text-dim); max-width: 480px; margin: 0 auto 32px; }
+  .contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--text-faint);
+  }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 600px) {
+    section { padding: 70px 0; }
+    .wrap { padding: 0 20px; }
+    .contact-box { padding: 40px 24px; }
+    .reg-row { grid-template-columns: 90px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><span class="dot"></span>austine.awiah</div>
+    <div class="nav-links">
+      <a href="#about">~/about</a>
+      <a href="#experience">~/experience</a>
+      <a href="#skills">~/skills</a>
+      <a href="#projects">~/projects</a>
+      <a href="#contact">~/contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="terminal">
+    <div class="terminal-bar">
+      <span class="dot2 red"></span><span class="dot2 yellow"></span><span class="dot2 green"></span>
+      <span class="label">zsh — austine@ashesi</span>
+    </div>
+    <div class="terminal-body">
+      <div class="terminal-line"><span class="terminal-prompt">austine@ashesi</span>:~$ <span id="typed-cmd"></span></div>
+      <div id="typed-output" style="margin-top:6px;"></div>
+    </div>
+  </div>
+
+  <h1>Austine Awiah<span class="accent">.</span></h1>
+  <div class="role">Computer Engineering @ Ashesi University — ML systems, embedded AI, hardware</div>
+  <p class="lede">I build machine learning systems that have to survive contact with constraints — kilobytes of SRAM, enterprise credit portfolios, or a single clock cycle. Currently interning at Telecel Ghana and researching TinyML deployment at Ashesi's Smart Technologies Lab.</p>
+  <div class="hero-ctas">
+    <a href="#projects" class="btn btn-primary">View projects →</a>
+    <a href="Austine_Awiah_CV.pdf" download class="btn btn-secondary">↓ Download résumé</a>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-path">cat <span class="seg-accent">~/about.md</span></span>
+      <span class="section-title">About</span>
+      <div class="section-rule"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a <strong>Computer Engineering student at Ashesi University</strong> (expected July 2027), working at the intersection of machine learning, embedded systems, and computer architecture. My interest isn't ML in the abstract — it's what happens when you try to fit it onto hardware that wasn't built for it: a Cortex-M0 with a few hundred kilobytes of memory, or a credit risk model that has to run reliably across an entire enterprise portfolio without a GPU in sight.</p>
+        <p>At <strong>Telecel Ghana</strong>, I train and deploy supervised and unsupervised models for credit risk classification, and ship the Streamlit applications that put those models in front of the people who use them daily. At Ashesi's <strong>Smart Technologies Laboratory</strong>, I research TinyML — pruning, quantization, and compact architectures that let neural networks survive on microcontroller-class hardware.</p>
+        <p>I'm also two years into a <strong>McNulty Foundation Research Fellowship</strong> studying how Ghana's computer hardware ecosystem shapes employability and innovation for engineering graduates — work that sits closer to policy and labour economics than to code, but draws on the same instinct: look at the constraint first, then design around it.</p>
+      </div>
+      <div class="reveal">
+        <div class="fact-card">
+          <div class="fact-label">Currently</div>
+          <div class="fact-value">ML &amp; Data Science Intern at <span class="fv-accent">Telecel Ghana</span></div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Research</div>
+          <div class="fact-value">TinyML / embedded AI at Ashesi's <span class="fv-accent">Smart Technologies Lab</span></div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Based in</div>
+          <div class="fact-value">Berekuso, Eastern Region, <span class="fv-accent">Ghana</span></div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Leadership</div>
+          <div class="fact-value">VP, ARM E3ngage Ashesi · Web Designer, IEEE WIE · Secretary, IEEE CS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-path">tail -f <span class="seg-accent">~/experience.log</span></span>
+      <span class="section-title">Experience</span>
+      <div class="section-rule"></div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-date">MAY 2026 — PRESENT</div>
+        <div class="tl-role">Machine Learning &amp; Data Science Intern</div>
+        <div class="tl-org">Telecel Ghana</div>
+        <ul class="tl-points">
+          <li>Trained and deployed supervised (XGBoost) and unsupervised (KMeans) credit risk classification models, achieving 96% accuracy on a portfolio of enterprise accounts.</li>
+          <li>Engineered a feature pipeline covering aging-ratio computation, payment behaviour analysis, and log-normalisation of monetary variables.</li>
+          <li>Built and deployed two internal Streamlit applications with Telecel branding for live portfolio risk profiling, accessible company-wide.</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">JAN 2026 — PRESENT</div>
+        <div class="tl-role">Research Intern — Embedded Systems &amp; TinyML</div>
+        <div class="tl-org">Smart Technologies Laboratory, Ashesi University</div>
+        <ul class="tl-points">
+          <li>Investigating neural network deployment on microcontrollers under severe Flash/SRAM constraints, focused on accuracy–memory–latency trade-offs.</li>
+          <li>Applied magnitude-based pruning to ANN and SNN architectures on the STM32F446RE (Cortex-M4), reaching 94% and 95.17% test accuracy at 65% sparsity after fine-tuning.</li>
+          <li>Benchmarked ANN vs. SNN on-device inference across 50 MNIST samples, comparing prediction agreement and memory footprint across pruning levels.</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">SEPT 2025 — PRESENT</div>
+        <div class="tl-role">McNulty Foundation Research Fellow</div>
+        <div class="tl-org">Computer Hardware Ecosystem in Ghana <span>· 2-year fellowship</span></div>
+        <ul class="tl-points">
+          <li>Conducting a nationwide multi-year study on how Ghana's underdeveloped hardware industry affects Computer/Electrical Engineering graduates.</li>
+          <li>Combining interviews, surveys, and secondary data to analyse impacts on skills development, employability, and innovation.</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">JUL 2025 — AUG 2025</div>
+        <div class="tl-role">Computer Hardware Repair &amp; Maintenance Intern</div>
+        <div class="tl-org">K.A. Technologies</div>
+        <ul class="tl-points">
+          <li>Diagnosed and repaired 2–3 laptops daily across motherboard, storage, display, and power faults.</li>
+          <li>Performed systematic disassembly/reassembly across varied hardware platforms, building hands-on familiarity with RAM, SSDs, HDDs, and cooling systems.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-path">objdump -t <span class="seg-accent">~/skills.elf</span></span>
+      <span class="section-title">Skills</span>
+      <div class="section-rule"></div>
+    </div>
+    <div class="reg-map reveal">
+      <div class="reg-row">
+        <div class="reg-addr">0x00</div>
+        <div class="reg-content">
+          <div class="reg-name">Programming</div>
+          <div class="reg-tags">
+            <span class="tag">Python</span><span class="tag">Java</span><span class="tag">C</span><span class="tag">MIPS Assembly</span><span class="tag">MATLAB</span>
+          </div>
+        </div>
+      </div>
+      <div class="reg-row">
+        <div class="reg-addr">0x04</div>
+        <div class="reg-content">
+          <div class="reg-name">Machine Learning</div>
+          <div class="reg-tags">
+            <span class="tag">PyTorch</span><span class="tag">XGBoost</span><span class="tag">KMeans</span><span class="tag">BERT / DistilBERT</span><span class="tag">BiLSTM</span><span class="tag">Model Pruning &amp; Quantization</span><span class="tag">ML Deployment</span>
+          </div>
+        </div>
+      </div>
+      <div class="reg-row">
+        <div class="reg-addr">0x08</div>
+        <div class="reg-content">
+          <div class="reg-name">Systems &amp; Architecture</div>
+          <div class="reg-tags">
+            <span class="tag">MIPS Architecture</span><span class="tag">Digital Logic Design</span><span class="tag">Computer Arithmetic</span><span class="tag">VHDL</span><span class="tag">Logisim</span><span class="tag">Data Structures</span><span class="tag">OOP Design</span>
+          </div>
+        </div>
+      </div>
+      <div class="reg-row">
+        <div class="reg-addr">0x0C</div>
+        <div class="reg-content">
+          <div class="reg-name">Embedded &amp; EDA</div>
+          <div class="reg-tags">
+            <span class="tag">STM32 / Cortex-M</span><span class="tag">Arduino</span><span class="tag">Proteus</span><span class="tag">KiCad</span><span class="tag">SolidWorks</span><span class="tag">Fusion 360</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-path">ls -la <span class="seg-accent">~/projects/</span></span>
+      <span class="section-title">Selected Projects</span>
+      <div class="section-rule"></div>
+    </div>
+    <div class="proj-grid">
+
+      <div class="proj-card reveal">
+        <div class="proj-area">Edge AI / Embedded ML / NN Optimization</div>
+        <div class="proj-title">TinyML Research: Efficient Neural Networks on Microcontrollers</div>
+        <div class="proj-desc">Researching the accuracy–memory–efficiency trade-off for deploying neural networks on resource-constrained MCUs. Applies magnitude-based pruning to ANN and SNN architectures on the STM32F446RE (Cortex-M4), then benchmarks both against each other on-device.</div>
+        <div class="proj-outcome">
+          <span class="oc-label">Outcome</span>
+          94% (ANN) and 95.17% (SNN) test accuracy at 65% sparsity after fine-tuning, with full inference and memory-footprint benchmarking across pruning levels.
+        </div>
+        <div class="proj-stack"><span>Python</span><span>PyTorch</span><span>STM32F446RE</span><span>SNNs</span><span>Pruning</span><span>TinyML</span></div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-area">Embedded AI / ML Deployment / Systems Integration</div>
+        <div class="proj-title">Neural Network Deployment on Cortex-M0 Microcontroller</div>
+        <div class="proj-desc">An end-to-end pipeline bridging PyTorch model training and optimized C-based inference on a Cortex-M0. Trained a LeNet-300-100 network on MNIST, then converted and deployed it under strict memory constraints with a Python interface for live testing and validation.</div>
+        <div class="proj-outcome">
+          <span class="oc-label">Outcome</span>
+          Deployed a neural network achieving over 97% accuracy on MNIST while operating within Cortex-M0 memory limits.
+        </div>
+        <div class="proj-stack"><span>Python</span><span>PyTorch</span><span>C</span><span>Cortex-M0</span><span>Embedded Systems</span></div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-area">Computer Architecture / Digital Systems Design</div>
+        <div class="proj-title">32-bit Single-Cycle MIPS Processor Design</div>
+        <div class="proj-desc">A complete 32-bit MIPS CPU built from the gate level in Logisim — full datapath across instruction fetch, decode, execute, and write-back, a 9-operation ALU with signed overflow detection, and control logic decoding R-type, I-type, and J-type instructions.</div>
+        <div class="proj-outcome">
+          <span class="oc-label">Outcome</span>
+          A functional single-cycle CPU executing the standard MIPS instruction set end-to-end.
+        </div>
+        <div class="proj-stack"><span>Logisim</span><span>MIPS Assembly</span><span>Digital Logic</span><span>Computer Architecture</span></div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-area">Natural Language Processing / Deep Learning</div>
+        <div class="proj-title">Multi-Modal Deep Learning Hiring Prediction System</div>
+        <div class="proj-desc">Predicting hiring decisions from resumes, interview transcripts, and job descriptions. Built a preprocessing pipeline for text cleaning, PII removal, and consistency checks, then compared TF-IDF baselines against BERT, DistilBERT, BiLSTM, and fine-tuned transformer architectures.</div>
+        <div class="proj-outcome">
+          <span class="oc-label">Outcome</span>
+          Benchmarked architectures on accuracy and F1-score to map the trade-off between model complexity and prediction quality.
+        </div>
+        <div class="proj-stack"><span>Python</span><span>BERT</span><span>DistilBERT</span><span>BiLSTM</span><span>NLP</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <div class="ct-eyebrow">// open to internships, research collaborations, and interesting problems</div>
+      <h2>Let's build something.</h2>
+      <p>Whether it's a credit risk pipeline, a model that needs to fit in 256KB of SRAM, or something in between — I'd like to hear about it.</p>
+      <div class="contact-links">
+        <a href="mailto:austine.awiah@gmail.com" class="btn btn-primary">✉ austine.awiah@gmail.com</a>
+        <a href="https://www.linkedin.com/in/austine-awiah" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  built by Austine Awiah · Ashesi University · 2026
+</footer>
+
+<script>
+  // Typing animation in the hero terminal
+  const cmdEl = document.getElementById('typed-cmd');
+  const outEl = document.getElementById('typed-output');
+  const cmd = 'whoami';
+  const outputLines = [
+    'austine_awiah — computer engineer, ashesi university',
+    'roles: [\'ml/data intern @ telecel\', \'tinyml researcher\', \'mcnulty fellow\']',
+    'status: shipping models that fit the hardware they run on_'
+  ];
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function typeText(el, text, speed, cb) {
+    if (reduceMotion) { el.textContent = text; if (cb) cb(); return; }
+    let i = 0;
+    function step() {
+      if (i <= text.length) {
+        el.textContent = text.slice(0, i);
+        i++;
+        setTimeout(step, speed);
+      } else if (cb) { cb(); }
+    }
+    step();
+  }
+
+  function printLines(lines, idx) {
+    if (idx >= lines.length) return;
+    const div = document.createElement('div');
+    div.className = 'terminal-line';
+    div.style.color = idx === 2 ? 'var(--accent)' : 'var(--text-dim)';
+    outEl.appendChild(div);
+    typeText(div, lines[idx], 12, () => {
+      setTimeout(() => printLines(lines, idx + 1), 180);
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    typeText(cmdEl, cmd, 70, () => {
+      setTimeout(() => printLines(outputLines, 0), 250);
+    });
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
