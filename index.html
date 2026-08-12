@@ -265,7 +265,13 @@
     border-radius: 0 4px 4px 0;
   }
   .proj-outcome .oc-label { color: var(--accent); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 4px; }
+  .proj-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .proj-links a { font-family: var(--mono); font-size: 12.5px; color: var(--accent); display: inline-flex; align-items: center; gap: 4px; }
+  .proj-links a:hover { color: #FF8259; }
   .proj-stack { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tl-shot { margin-top: 14px; border: 1px solid var(--border-bright); border-radius: 8px; overflow: hidden; max-width: 340px; }
+  .tl-shot img { display: block; width: 100%; height: auto; }
+  .tl-shot-cap { font-family: var(--mono); font-size: 11px; color: var(--text-faint); padding: 8px 12px; border-top: 1px solid var(--border); }
   .proj-stack span {
     font-family: var(--mono); font-size: 11.5px; color: var(--text-faint);
     padding: 4px 9px; border: 1px solid var(--border); border-radius: 4px;
@@ -396,6 +402,10 @@
           <li>Engineered a feature pipeline covering aging-ratio computation, payment behaviour analysis, and log-normalisation of monetary variables.</li>
           <li>Built and deployed two internal Streamlit applications with Telecel branding for live portfolio risk profiling, accessible company-wide.</li>
         </ul>
+        <div class="tl-shot">
+          <img src="assets/telecel-risk-profiler-login.png" alt="Login screen of the internal Enterprise Default Risk Profiler Streamlit app built for Telecel Ghana" loading="lazy" />
+          <div class="tl-shot-cap">Login screen — Enterprise Default Risk Profiler (Telecel internal tool)</div>
+        </div>
       </div>
       <div class="tl-item reveal">
         <div class="tl-date">JAN 2026 — PRESENT</div>
@@ -495,6 +505,9 @@
           94% (ANN) and 95.17% (SNN) test accuracy at 65% sparsity after fine-tuning, with full inference and memory-footprint benchmarking across pruning levels.
         </div>
         <div class="proj-stack"><span>Python</span><span>PyTorch</span><span>STM32F446RE</span><span>SNNs</span><span>Pruning</span><span>TinyML</span></div>
+        <div class="proj-links">
+          <a href="https://docs.google.com/document/d/1Pvn-qkCqxt8MvmZV0ZDeK_sX1IqB5XoBI0vafacjioo/edit?usp=sharing" target="_blank" rel="noopener">Lab notes &amp; results ↗</a>
+        </div>
       </div>
 
       <div class="proj-card reveal">
@@ -522,12 +535,16 @@
       <div class="proj-card reveal">
         <div class="proj-area">Natural Language Processing / Deep Learning</div>
         <div class="proj-title">Multi-Modal Deep Learning Hiring Prediction System</div>
-        <div class="proj-desc">Predicting hiring decisions from resumes, interview transcripts, and job descriptions. Built a preprocessing pipeline for text cleaning, PII removal, and consistency checks, then compared TF-IDF baselines against BERT, DistilBERT, BiLSTM, and fine-tuned transformer architectures.</div>
+        <div class="proj-desc">Predicting hiring decisions from resumes, interview transcripts, and job descriptions. Built a preprocessing pipeline for text cleaning, PII removal, and consistency checks, then compared TF-IDF baselines against BERT, DistilBERT, BiLSTM, and fine-tuned transformer architectures. Team project — repo and paper linked below are joint work with the project team.</div>
         <div class="proj-outcome">
           <span class="oc-label">Outcome</span>
           Benchmarked architectures on accuracy and F1-score to map the trade-off between model complexity and prediction quality.
         </div>
         <div class="proj-stack"><span>Python</span><span>BERT</span><span>DistilBERT</span><span>BiLSTM</span><span>NLP</span></div>
+        <div class="proj-links">
+          <a href="https://github.com/JusticeOwusu19/Deep-learning-final-project-" target="_blank" rel="noopener">Team repo (GitHub) ↗</a>
+          <a href="https://1drv.ms/w/c/786391dbb2bb1b4a/IQDAicvc2cskS5j43WaFW6tjAXTiJchT-1h8bLbsZk0pNhk?e=J3tQDM" target="_blank" rel="noopener">Paper ↗</a>
+        </div>
       </div>
 
     </div>
